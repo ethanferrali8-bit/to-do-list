@@ -20,8 +20,12 @@ def validation_tache(x):
         num.delete(0,tk.END)
     elif numeros.isdigit()==True:
         return(numeros)
-    
-     
+
+def selection(event):
+    selectionner=liste.curselection()
+    if  selectionner:
+        liste.delete(selectionner[0])
+    sauvegarder()
 
 def lit_text(x): 
     liste.insert(tk.END,x.get())
@@ -55,6 +59,8 @@ bouton_ajout_de_taches=ttk.Button(fenetre,text="+",command=ouvre_fenetre_seconda
 
 liste= tk.Listbox(fenetre)
 liste.pack()
+liste.bind("<Double-Button-1>", selection)
+
 try:
     with open("taches.json", "r", encoding="utf-8") as fichier:
         for tache in json.load(fichier):
@@ -67,6 +73,8 @@ num.pack(padx=10)
 
 bouton_suppression=ttk.Button(fenetre,command=lambda:supprimer_tache(),text="OK")
 bouton_suppression.pack(side="bottom",pady=10)
+
+
 
 fenetre.mainloop()
 

@@ -10,7 +10,7 @@ def ouvre_fenetre_secondaire():
 fenetre=ttk.Frame(init,padding=22)#parametrage de la fenetre padding comme css espace entre les elements
 fenetre.grid()#permet de faire l alignement des bouton et label .grid(.....)
 titre=ttk.Label(fenetre,text="bienvenue que souhaitez vous planifiez aujourd'hui").pack()# generation du texte /label en x=O y=0
-bouton_fermer=ttk.Button(fenetre,command=init.destroy , text="fermez").pack(pady=10)
+bouton_fermer=ttk.Button(fenetre,command=init.destroy , text="fermez").pack(side="bottom",pady=10)
 
 bouton_ajout_de_taches=ttk.Button(fenetre,text="+",command=ouvre_fenetre_secondaire).pack(side="right")
 fenetre.mainloop()
